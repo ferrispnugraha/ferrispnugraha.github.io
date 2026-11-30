@@ -40,7 +40,7 @@ The Docker CMD deletes `Gemfile.lock` before starting (`rm -f Gemfile.lock`). Th
 
 ## CI/CD
 
-- **deploy.yml** — pushes to main trigger a GitHub Actions build (Ruby 3.2.2) that runs `bundle exec jekyll build` and deploys `_site/` to GitHub Pages via `JamesIves/github-pages-deploy-action`
+- **deploy.yml** — pushes to main trigger a GitHub Actions build (Ruby 3.2.x) that runs `bundle exec jekyll build` and deploys `_site/` to GitHub Pages via `JamesIves/github-pages-deploy-action`
 - **deploy-image.yml** — guarded by `if: github.repository_owner == 'alshedivat'` (won't run on this fork)
 - CI also installs `jupyter` (pip) and `mermaid.cli` (npm) at build time — some posts use notebooks/diagrams
 
