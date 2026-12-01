@@ -9,6 +9,8 @@ categories: tooling
 
 > **TL;DR** You do not have to wait for OpenCode's Poe integration to catch up. Poe exposes an [OpenAI-compatible API](https://creator.poe.com/docs/external-applications/openai-compatible-api) at `https://api.poe.com/v1`, so any bot in Poe's catalog can be wired into OpenCode by hand — same endpoint, same key, no extra setup.
 
+> **P.S. Recently, I change to use the [Opencode Go subscription](https://opencode.ai/console/go#limits) to access open-weight LLM models.**
+
 I use OpenCode as my terminal coding agent and pay for Poe, which gives me one subscription covering frontier models from every lab. Logging into Poe inside OpenCode works, but the model picker only knows about the models that were in OpenCode's [models.dev](https://models.dev) catalog the last time that catalog was regenerated. Poe ships new models far faster than that catalog is updated.
 
 Concretely, while writing this: Poe's `/v1/models` returned **302** models, while OpenCode's Poe entry offered **58** selectable ones. Kimi-K3.1-Pro was in the first list and not in the second.
