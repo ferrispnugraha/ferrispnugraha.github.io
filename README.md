@@ -14,17 +14,34 @@ Two compose files are available, both serving the site at http://localhost:8080 
 
 ### Quick start
 
-After installing Docker for your OS (see [Prerequisites](#prerequisites)):
+After installing Docker for your OS (see [Prerequisites](#prerequisites)), clone the repository (skip this if you already have a checkout):
 
 ```bash
 git clone https://github.com/ferrispnugraha/ferrispnugraha.github.io.git
 cd ferrispnugraha.github.io
+```
+
+**Windows (PowerShell or WSL with Docker Desktop):**
+
+```bash
 docker compose -f docker-local.yml up --build -d
 docker compose -f docker-local.yml logs --tail 30
 # wait for "Server address: http://0.0.0.0:8080", then open http://localhost:8080
 ```
 
-If your Linux user was just added to the `docker` group and the socket reports permission denied, log out and back in, or wrap the compose commands with `sg docker -c '...'`.
+**Linux:**
+
+```bash
+# If your user is in the docker group and docker works without sudo:
+docker compose -f docker-local.yml up --build -d
+docker compose -f docker-local.yml logs --tail 30
+
+# If Docker reports permission denied (for example, right after
+# usermod -aG docker, before logging out and back in):
+sg docker -c 'docker compose -f docker-local.yml up --build -d'
+sg docker -c 'docker compose -f docker-local.yml logs --tail 30'
+# wait for "Server address: http://0.0.0.0:8080", then open http://localhost:8080
+```
 
 ### Prerequisites
 
@@ -50,6 +67,8 @@ newgrp docker   # or log out and log back in
 docker run --rm hello-world
 ```
 
+If you have not logged out and back in yet and plain `docker` reports permission denied, prefix the Docker commands below with `sg docker -c '...'`, for example `sg docker -c 'docker compose -f docker-local.yml up -d'`.
+
 If `docker-compose-v2` is not available in your distribution's repositories, install Docker from the [official Docker Engine instructions](https://docs.docker.com/engine/install/) instead.
 
 Check that port 8080 is free before starting:
@@ -66,12 +85,25 @@ sudo chown -R "$USER:$USER" _site .jekyll-cache Gemfile.lock
 
 ### Start (build & run)
 
-```bash
-# Recommended: build locally
-docker compose -f docker-local.yml up --build -d
+First run, or after changing `Dockerfile`/`Gemfile` (recommended local build):
 
-# Optional: prebuilt image, when accessible
+```bash
+docker compose -f docker-local.yml up --build -d
+sg docker -c 'docker compose -f docker-local.yml up --build -d'   # Linux without an active docker group
+```
+
+Later starts reuse the built image and can omit `--build`:
+
+```bash
+docker compose -f docker-local.yml up -d
+sg docker -c 'docker compose -f docker-local.yml up -d'           # Linux without an active docker group
+```
+
+Optional: use the prebuilt image when it is accessible:
+
+```bash
 docker compose up -d
+sg docker -c 'docker compose up -d'                               # Linux without an active docker group
 ```
 
 The server only starts after the initial build completes (~20–30s). Verify it is ready:
@@ -79,6 +111,7 @@ The server only starts after the initial build completes (~20–30s). Verify it 
 ```bash
 docker compose -f docker-local.yml ps          # local build
 docker compose -f docker-local.yml logs --tail 30
+sg docker -c 'docker compose -f docker-local.yml logs --tail 30'   # Linux without an active docker group
 # or, when using the prebuilt image:
 # docker compose ps
 # docker compose logs --tail 30
@@ -87,13 +120,18 @@ docker compose -f docker-local.yml logs --tail 30
 
 ### Stop
 
-The stop command must match the file used to start — each creates its own container
-(`...-jekyll-1` vs `...-jekyll_custom-1`), and using the wrong one leaves the other
-running and holding port 8080:
+Stop with the same compose file you started with — each service has a different
+container name (`...-jekyll-1` vs `...-jekyll_custom-1`), and stopping the wrong one
+leaves the other running and holding port 8080:
 
 ```bash
-docker compose down                        # stops the prebuilt-image container (started via docker-compose.yml)
-docker compose -f docker-local.yml down    # stops the locally-built container (started via docker-local.yml)
+# Windows, or Linux with the docker group active
+docker compose -f docker-local.yml down    # local build (recommended)
+docker compose down                        # prebuilt image, if used
+
+# Linux without an active docker group
+sg docker -c 'docker compose -f docker-local.yml down'
+sg docker -c 'docker compose down'         # only if started with docker-compose.yml
 ```
 
 ### Deploy
