@@ -9,24 +9,79 @@ Two compose files are available, both serving the site at http://localhost:8080 
 
 | File | Image | When to use |
 |------|-------|-------------|
-| `docker-compose.yml` | Prebuilt from Docker Hub (`ferrispnugraha/personal`) | Fast start, no build step |
-| `docker-local.yml` | Built from the local `Dockerfile` (`al-folio-local-docker`) | After changing `Gemfile`/`Dockerfile`, or when the prebuilt image is out of date |
+| `docker-local.yml` | Built from the local `Dockerfile` (`al-folio-local-docker`) | **Recommended** — works from a fresh clone; also use after changing `Gemfile`/`Dockerfile` |
+| `docker-compose.yml` | Prebuilt from Docker Hub (`ferrispnugraha/personal`) | Optional fast start when the image is accessible |
+
+### Quick start
+
+After installing Docker for your OS (see [Prerequisites](#prerequisites)):
+
+```bash
+git clone https://github.com/ferrispnugraha/ferrispnugraha.github.io.git
+cd ferrispnugraha.github.io
+docker compose -f docker-local.yml up --build -d
+docker compose -f docker-local.yml logs --tail 30
+# wait for "Server address: http://0.0.0.0:8080", then open http://localhost:8080
+```
+
+If your Linux user was just added to the `docker` group and the socket reports permission denied, log out and back in, or wrap the compose commands with `sg docker -c '...'`.
+
+### Prerequisites
+
+#### Windows
+
+1. Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) with the WSL 2 backend.
+2. Start Docker Desktop and verify from PowerShell or WSL:
+   ```powershell
+   docker compose version
+   ```
+3. Clone the repository and run the Docker commands below from the repository root.
+
+#### Linux (Ubuntu/Debian/Linux Mint)
+
+Install Docker Engine and the Compose v2 plugin:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y docker.io docker-compose-v2
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER"
+newgrp docker   # or log out and log back in
+docker run --rm hello-world
+```
+
+If `docker-compose-v2` is not available in your distribution's repositories, install Docker from the [official Docker Engine instructions](https://docs.docker.com/engine/install/) instead.
+
+Check that port 8080 is free before starting:
+
+```bash
+ss -ltnp | grep ':8080'
+```
+
+On Linux, the container writes generated files (`_site/`, `.jekyll-cache/`, `Gemfile.lock`) as root. After stopping the server, restore ownership if needed:
+
+```bash
+sudo chown -R "$USER:$USER" _site .jekyll-cache Gemfile.lock
+```
 
 ### Start (build & run)
 
 ```bash
-# Fast path: prebuilt image
-docker compose up -d
-
-# When deps changed (Gemfile, plugins) or image is stale: rebuild from source
+# Recommended: build locally
 docker compose -f docker-local.yml up --build -d
+
+# Optional: prebuilt image, when accessible
+docker compose up -d
 ```
 
 The server only starts after the initial build completes (~20–30s). Verify it is ready:
 
 ```bash
-docker ps -a --filter name=jekyll                      # container should be "Up" with 0.0.0.0:8080->8080
-docker logs ferrispnugrahagithubio-jekyll-1 --tail 30  # prebuilt image; use ...-jekyll_custom-1 for docker-local.yml
+docker compose -f docker-local.yml ps          # local build
+docker compose -f docker-local.yml logs --tail 30
+# or, when using the prebuilt image:
+# docker compose ps
+# docker compose logs --tail 30
 # ready when you see: Server address: http://0.0.0.0:8080
 ```
 

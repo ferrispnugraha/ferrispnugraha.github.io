@@ -1,0 +1,33 @@
+hanzi,pinyin,english,category,study_type,variants
+约瑟夫森结,yuēsèfūsēn jié,Josephson junction,Hardware,production,
+传输子,chuánshūzǐ,Transmon,Hardware,production,transmon
+磁通子,cítōngzǐ,Fluxonium,Hardware,production,fluxonium
+磁通量子比特,cítōng liàngzǐ bǐtè,Flux qubit,Hardware,production,
+高维量子比特,gāowéi liàngzǐ bǐtè,High-dimensional qubit (qudit),Hardware,production,
+多能级量子比特,duō néngjí liàngzǐ bǐtè,Multilevel qubit (qudit),Hardware,production,
+稀释制冷机,xīshì zhìlěngjī,Dilution refrigerator,Hardware,production,
+毫开尔文,háo kāi'ěrwén,Millikelvin (mK),Hardware,production,
+可扩展性,kě kuòzhǎnxìng,Scalability,Hardware,production,
+弛豫时间,chíyù shíjiān,Relaxation time (T1),Control_Readout,production,
+相干时间,xiānggān shíjiān,Coherence time (T2),Control_Readout,production,
+退相位时间,tuì xiàngwèi shíjiān,Dephasing time (T2*),Control_Readout,production,
+纯退相位时间,chún tuì xiàngwèi shíjiān,Pure dephasing time (Tφ),Control_Readout,production,
+退相干,tuì xiānggān,Decoherence,Control_Readout,production,
+退相位,tuì xiàngwèi,Dephasing,Control_Readout,production,
+读出,dúchū,Readout (noun / compound),Control_Readout,production,
+读取,dúqǔ,Readout / to read (verb),Control_Readout,production,
+读出腔,dúchū qiāng,Readout resonator,Control_Readout,production,
+色散读取,sèsàn dúqǔ,Dispersive readout,Control_Readout,production,色散读出
+环形器,huánxíngqì,Circulator,Control_Readout,production,环行器
+量子态层析,liàngzǐtài céngxī,Quantum state tomography,Control_Readout,production,
+操控,cāokòng,Control (technical / manipulation),Control_Readout,production,
+控制,kòngzhì,Control (general),Control_Readout,production,
+比特翻转错误,bǐtè fānzhuǎn cuòwù,Bit-flip error (X error),QEC,production,
+相位翻转错误,xiàngwèi fānzhuǎn cuòwù,Phase-flip error (Z error),QEC,production,
+奇偶校验,jī'ǒu jiàoyàn,Parity check,QEC,production,
+魔态蒸馏,mótài zhēngliú,Magic-state distillation,QEC,production,
+良率,liánglǜ,Yield,Fabrication,production,
+硅通孔,guītōngkǒng,Through-silicon via (TSV),Fabrication,production,
+同行评审,tóngháng píngshěn,Peer review,Proposals_Funding,recognition,
+国际先进水平,guójì xiānjìn shuǐpíng,State-of-the-art (SOTA),Proposals_Funding,recognition,
+国际领先水平,guójì lǐngxiān shuǐpíng,World-leading level,Proposals_Funding,recognition,
