@@ -59,7 +59,13 @@
           {%- endif -%}
 
           {%- if forloop.length > 1 -%}
-            {%- if forloop.first == false -%},&nbsp;{%- endif -%}
+            {%- if forloop.first == false -%}
+              {%- if forloop.last and author_array_limit == author_array_size and forloop.length == 2 -%}
+                &nbsp;
+              {%- else -%}
+                ,&nbsp;
+              {%- endif -%}
+            {%- endif -%}
             {%- if forloop.last and author_array_limit == author_array_size -%}and&nbsp;{%- endif -%}
           {%- endif -%}
           {%- if author_is_self -%}
@@ -110,12 +116,16 @@
         <!-- Journal/Book title and date -->
         {% assign proceedings = "inproceedings,incollection" | split: ','%}
         {% assign thesis = "thesis,mastersthesis,phdthesis" | split: ','%}
+        {%- assign note_inline = false -%}
         {% if entry.type == "article" -%}
           {%- capture entrytype -%}<em>{{entry.journal}}</em>{%- endcapture -%}
         {%- elsif proceedings contains entry.type -%}
           {%- capture entrytype -%}<em>In {{entry.booktitle}}</em> {%- endcapture -%}
         {%- elsif thesis contains entry.type -%}
           {%- capture entrytype -%}<em>{{entry.school}}</em> {%- endcapture -%}
+        {%- elsif entry.note -%}
+          {%- capture entrytype -%}<em>{{ entry.note | strip }}</em>{%- endcapture -%}
+          {%- assign note_inline = true -%}
         {%- else -%}
           {%- capture entrytype -%}{%- endcapture -%}
         {%- endif -%}
@@ -130,9 +140,11 @@
         <div class="periodical">
           {{ periodical | strip }}
         </div>
+        {%- unless note_inline -%}
         <div class="periodical">
           {{ entry.note | strip }}
         </div>
+        {%- endunless -%}
 
           <!-- Links/Buttons -->
           <div class="links">
